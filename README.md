@@ -4,6 +4,8 @@ hdd-map-af scans a folder or volume on a Mac and writes one HTML page that shows
 
 Started Tue 27 Oct 2026 as a private tool. This public copy was cleaned up and published, with a fresh history, on Wed 23 Dec 2026.
 
+![Walkthrough of a disk map of a made-up home folder: picking a big file, copying its path, zooming into a folder, colouring by age and switching to columns.](docs/demo.gif)
+
 ## Requirements
 
 - Python 3.10 or newer. No packages to install.

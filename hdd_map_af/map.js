@@ -26,7 +26,7 @@
     .map((a) => a.data.n).join("/").replace(/^\/\//, "/");
   const describe = (h) => {
     const d = h.data;
-    const lines = [h.data.g ? `${label(h)} in ${path(h.parent)}` : path(h), `${size(d.s)}, ${d.f} files`];
+    const lines = [h.data.g ? `${label(h)} in ${path(h.parent)}` : path(h), `${size(d.s)}, ${d.f} ${d.f === 1 ? "file" : "files"}`];
     if (d.m) lines.push(`newest change ${d.m}`);
     if (d.r !== undefined) lines.push(`deleting it would free about ${size(d.r)}`);
     if (d.x) lines.push(`could not be read (${d.x})`);
@@ -53,6 +53,26 @@
   }
 
   function draw() {
+    // the breadcrumbs and legend take space, so fill them before measuring what is left for the map
+    const crumbs = d3.select("#crumbs").text("");
+    focus.ancestors().reverse().forEach((h, i) => {
+      if (i) crumbs.append("span").text(" / ");
+      crumbs.append("button").text(label(h)).on("click", () => zoom(h));
+    });
+    const largest = d3.select("#largest").text("");
+    (focus.children || []).slice(0, 25).forEach((h) => {
+      largest.append("li").text(`${size(h.data.s)}  ${label(h)}${h.data.d ? "/" : ""}`)
+        .on("click", () => select(h))
+        .on("dblclick", () => zoom(h));
+    });
+
+    const legend = d3.select("#legend").text("");
+    const keys = color === "type" ? Object.entries(TYPE_COLORS) : AGE_STEPS.map((s) => [s[1], s[2]]);
+    keys.forEach(([name, value]) => {
+      legend.append("i").style("background", value);
+      legend.append("span").text(name);
+    });
+
     const viz = $("viz");
     const width = viz.clientWidth || 800, height = viz.clientHeight || 600;
     viz.textContent = "";
@@ -90,24 +110,6 @@
       .attr("x", 3).attr("y", 12)
       .text((n) => `${label(n.source)} ${size(n.value)}`.slice(0, Math.floor((n.x1 - n.x0) / 6.5)));
 
-    const crumbs = d3.select("#crumbs").text("");
-    focus.ancestors().reverse().forEach((h, i) => {
-      if (i) crumbs.append("span").text(" / ");
-      crumbs.append("button").text(label(h)).on("click", () => zoom(h));
-    });
-    const largest = d3.select("#largest").text("");
-    (focus.children || []).slice(0, 25).forEach((h) => {
-      largest.append("li").text(`${size(h.data.s)}  ${label(h)}${h.data.d ? "/" : ""}`)
-        .on("click", () => select(h))
-        .on("dblclick", () => zoom(h));
-    });
-
-    const legend = d3.select("#legend").text("");
-    const keys = color === "type" ? Object.entries(TYPE_COLORS) : AGE_STEPS.map((s) => [s[1], s[2]]);
-    keys.forEach(([name, value]) => {
-      legend.append("i").style("background", value);
-      legend.append("span").text(name);
-    });
     d3.selectAll("#view button").classed("on", function () { return this.dataset.v === view; });
     d3.selectAll("#color button").classed("on", function () { return this.dataset.v === color; });
   }
