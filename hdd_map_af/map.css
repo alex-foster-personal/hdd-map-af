@@ -1,0 +1,19 @@
+:root { color-scheme: light dark; --line: #8886; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 13px system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 15px; margin: 0; }
+h2 { font-size: 13px; margin: 14px 0 6px; }
+button { font: inherit; cursor: pointer; }
+button.on { font-weight: 700; }
+#legend i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 10px; }
+main { flex: 1; display: flex; min-height: 0; }
+section { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#crumbs { padding: 6px 8px; }
+#viz { flex: 1; min-height: 0; overflow: hidden; }
+#viz rect { stroke: Canvas; stroke-width: 1; cursor: pointer; }
+#viz rect.sel { stroke: CanvasText; stroke-width: 2; }
+#viz text { pointer-events: none; fill: #111; font-size: 11px; }
+aside { width: 300px; padding: 0 12px 12px; overflow: auto; border-left: 1px solid var(--line); overflow-wrap: anywhere; }
+#largest li { cursor: pointer; margin-bottom: 3px; }
+#tip { position: fixed; pointer-events: none; max-width: 420px; padding: 6px 8px; background: Canvas; border: 1px solid var(--line); white-space: pre-line; overflow-wrap: anywhere; }

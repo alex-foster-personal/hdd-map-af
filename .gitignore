@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/scanner/hddscan
+*.gpscan
+*.html
+!hdd_map_af/template.html

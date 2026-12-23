@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>hdd-map-af</title>
+<style>
+/*@CSS@*/
+</style>
+</head>
+<body>
+<header>
+  <h1>Disk map</h1>
+  <span id="meta"></span>
+  <span class="seg" id="view"><button data-v="treemap">Treemap</button><button data-v="icicle">Icicle</button></span>
+  <span class="seg" id="color">Color: <button data-v="type">Type</button><button data-v="age">Age</button></span>
+  <span id="legend"></span>
+</header>
+<main>
+  <section>
+    <nav id="crumbs"></nav>
+    <div id="viz"></div>
+  </section>
+  <aside>
+    <h2>Selected</h2>
+    <div id="selected">Click a block.</div>
+    <button id="copy" hidden>Copy path</button>
+    <h2>Largest in this folder</h2>
+    <ol id="largest"></ol>
+    <details id="unreadable" hidden><summary></summary><ul></ul></details>
+  </aside>
+</main>
+<div id="tip" hidden></div>
+<script>/*@D3@*/</script>
+<script type="application/json" id="data">/*@DATA@*/</script>
+<script>
+/*@JS@*/
+</script>
+</body>
+</html>
